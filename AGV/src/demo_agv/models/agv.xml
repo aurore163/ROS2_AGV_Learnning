@@ -1,0 +1,129 @@
+<mujoco model="swerve_agv">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <visual>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.8 0.8 0.8" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <worldbody>
+    <light name="main_light" pos="0 0 4" dir="0 0 -1"/>
+    <geom name="ground" type="plane" size="5 5 0.1" rgba="0.7 0.7 0.7 1"/>
+
+    <!-- 暂时不添加 freejoint，使底盘固定，便于测试四个舵轮。 -->
+    <body name="base_link" pos="0 0 0.38">
+      <geom name="base_geom" type="box" size="0.4 0.3 0.08" mass="20" rgba="0.1 0.4 0.8 1"/>
+      <freejoint name="base_free_joint"/>
+
+          <!-- 黄色车头标记，X轴正方向是车头。 -->
+          <geom
+            name="front_marker_geom"
+            type="box"
+            pos="0.32 0 0.12"
+            size="0.08 0.22 0.04"
+            mass="0.2"
+            contype="0"
+            conaffinity="0"
+            rgba="1.0 0.7 0.1 1"
+          />
+
+      <!-- 左前舵轮：X 为正，Y 为正。 -->
+      <body name="front_left_steer_link" pos="0.30 0.22 -0.20">
+        <joint name="front_left_steer_joint" type="hinge" axis="0 0 1"
+          limited="true" range="-3.1416 3.1416" damping="0.5"/>
+        <geom name="front_left_steer_geom" type="cylinder" size="0.025 0.08"
+          mass="0.5" rgba="0.8 0.1 0.1 1"/>
+
+        <body name="front_left_wheel_link">
+          <joint name="front_left_wheel_joint" type="hinge" axis="0 1 0"
+            limited="false" damping="0.05"/>
+          <geom name="front_left_wheel_geom" type="cylinder" size="0.10 0.04"
+            euler="1.5708 0 0" mass="2" friction="1.0 0.005 0.0001"
+            rgba="0.08 0.08 0.08 1"/>
+          <geom name="front_left_wheel_marker" type="box" size="0.065 0.041 0.008"
+            pos="0 0 0.06" mass="0.01" contype="0" conaffinity="0"
+            rgba="1 0.8 0 1"/>
+        </body> <!-- front_left_wheel_link -->
+      </body> <!-- front_left_steer_link -->
+
+      <!-- 右前舵轮：X 为正，Y 为负。 -->
+      <body name="front_right_steer_link" pos="0.30 -0.22 -0.20">
+        <joint name="front_right_steer_joint" type="hinge" axis="0 0 1"
+          limited="true" range="-3.1416 3.1416" damping="0.5"/>
+        <geom name="front_right_steer_geom" type="cylinder" size="0.025 0.08"
+          mass="0.5" rgba="0.8 0.1 0.1 1"/>
+
+        <body name="front_right_wheel_link">
+          <joint name="front_right_wheel_joint" type="hinge" axis="0 1 0"
+            limited="false" damping="0.05"/>
+          <geom name="front_right_wheel_geom" type="cylinder" size="0.10 0.04"
+            euler="1.5708 0 0" mass="2" friction="1.0 0.005 0.0001"
+            rgba="0.08 0.08 0.08 1"/>
+          <geom name="front_right_wheel_marker" type="box" size="0.065 0.041 0.008"
+            pos="0 0 0.06" mass="0.01" contype="0" conaffinity="0"
+            rgba="1 0.8 0 1"/>
+        </body> <!-- front_right_wheel_link -->
+      </body> <!-- front_right_steer_link -->
+
+      <!-- 左后舵轮：X 为负，Y 为正。 -->
+      <body name="rear_left_steer_link" pos="-0.30 0.22 -0.20">
+        <joint name="rear_left_steer_joint" type="hinge" axis="0 0 1"
+          limited="true" range="-3.1416 3.1416" damping="0.5"/>
+        <geom name="rear_left_steer_geom" type="cylinder" size="0.025 0.08"
+          mass="0.5" rgba="0.8 0.1 0.1 1"/>
+
+        <body name="rear_left_wheel_link">
+          <joint name="rear_left_wheel_joint" type="hinge" axis="0 1 0"
+            limited="false" damping="0.05"/>
+          <geom name="rear_left_wheel_geom" type="cylinder" size="0.10 0.04"
+            euler="1.5708 0 0" mass="2" friction="1.0 0.005 0.0001"
+            rgba="0.08 0.08 0.08 1"/>
+          <geom name="rear_left_wheel_marker" type="box" size="0.065 0.041 0.008"
+            pos="0 0 0.06" mass="0.01" contype="0" conaffinity="0"
+            rgba="1 0.8 0 1"/>
+        </body> <!-- rear_left_wheel_link -->
+      </body> <!-- rear_left_steer_link -->
+
+      <!-- 右后舵轮：X 为负，Y 为负。 -->
+      <body name="rear_right_steer_link" pos="-0.30 -0.22 -0.20">
+        <joint name="rear_right_steer_joint" type="hinge" axis="0 0 1"
+          limited="true" range="-3.1416 3.1416" damping="0.5"/>
+        <geom name="rear_right_steer_geom" type="cylinder" size="0.025 0.08"
+          mass="0.5" rgba="0.8 0.1 0.1 1"/>
+
+        <body name="rear_right_wheel_link">
+          <joint name="rear_right_wheel_joint" type="hinge" axis="0 1 0"
+            limited="false" damping="0.05"/>
+          <geom name="rear_right_wheel_geom" type="cylinder" size="0.10 0.04"
+            euler="1.5708 0 0" mass="2" friction="1.0 0.005 0.0001"
+            rgba="0.08 0.08 0.08 1"/>
+          <geom name="rear_right_wheel_marker" type="box" size="0.065 0.041 0.008"
+            pos="0 0 0.06" mass="0.01" contype="0" conaffinity="0"
+            rgba="1 0.8 0 1"/>
+        </body> <!-- rear_right_wheel_link -->
+      </body> <!-- rear_right_steer_link -->
+    </body> <!-- base_link -->
+  </worldbody>
+
+  <actuator>
+    <position name="front_left_steer_actuator" joint="front_left_steer_joint"
+      kp="50" ctrlrange="-3.1416 3.1416"/>
+    <velocity name="front_left_wheel_actuator" joint="front_left_wheel_joint"
+      kv="5" ctrlrange="-20 20"/>
+
+    <position name="front_right_steer_actuator" joint="front_right_steer_joint"
+      kp="50" ctrlrange="-3.1416 3.1416"/>
+    <velocity name="front_right_wheel_actuator" joint="front_right_wheel_joint"
+      kv="5" ctrlrange="-20 20"/>
+
+    <position name="rear_left_steer_actuator" joint="rear_left_steer_joint"
+      kp="50" ctrlrange="-3.1416 3.1416"/>
+    <velocity name="rear_left_wheel_actuator" joint="rear_left_wheel_joint"
+      kv="5" ctrlrange="-20 20"/>
+
+    <position name="rear_right_steer_actuator" joint="rear_right_steer_joint"
+      kp="50" ctrlrange="-3.1416 3.1416"/>
+    <velocity name="rear_right_wheel_actuator" joint="rear_right_wheel_joint"
+      kv="5" ctrlrange="-20 20"/>
+  </actuator>
+</mujoco>
